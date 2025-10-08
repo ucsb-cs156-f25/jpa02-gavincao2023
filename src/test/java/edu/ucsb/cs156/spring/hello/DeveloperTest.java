@@ -3,6 +3,7 @@ package edu.ucsb.cs156.spring.hello;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Modifier;
 
@@ -22,12 +23,37 @@ public class DeveloperTest {
 
     @Test
     public void getName_returns_correct_name() {
-        // TODO: Replace Chris G. with your name as shown on
-        // <https://bit.ly/cs156-f25-teams>
-        assertEquals("Chris G.", Developer.getName());
+        assertEquals("Gavin C.", Developer.getName());
     }
-
-    // TODO: Add additional tests as needed to get to 100% jacoco line coverage, and
-    // 100% mutation coverage (all mutants timed out or killed)
+    @Test
+    public void getGithubId_returns_correct_ID() {
+        assertEquals("gavincao2023",Developer.getGithubId());
+    }
+    @Test
+    public void getTeam_returns_team_with_correct_name() {
+        Team  t = Developer.getTeam();
+        assertEquals("f25-02", t.getName());
+    }
+    
+    public static Team getTeam() {
+        Team team = new Team("f25-02");
+        team.addMember("Matt");
+        team.addMember("Manny");
+        team.addMember("Agam");
+        team.addMember("Felipe");
+        team.addMember("Jeffrey");
+        team.addMember("Gavin");
+        return team;
+    }
+    @Test
+    public void getTeam_returns_team_with_correct_members() {
+        Team  t = Developer.getTeam();
+        assertTrue(t.getMembers().contains("Matt"),"Team should contain Matt");
+        assertTrue(t.getMembers().contains("Manny"),"Team should contain Manny");
+        assertTrue(t.getMembers().contains("Agam"),"Team should contain Agam");
+        assertTrue(t.getMembers().contains("Felipe"),"Team should contain Felipe");
+        assertTrue(t.getMembers().contains("Jeffrey"),"Team should contain Jeffrey");
+        assertTrue(t.getMembers().contains("Gavin"),"Team should contain Gavin");
+    }
 
 }
