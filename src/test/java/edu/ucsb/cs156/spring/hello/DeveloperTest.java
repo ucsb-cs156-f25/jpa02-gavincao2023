@@ -34,26 +34,16 @@ public class DeveloperTest {
         Team  t = Developer.getTeam();
         assertEquals("f25-02", t.getName());
     }
-    
-    public static Team getTeam() {
-        Team team = new Team("f25-02");
-        team.addMember("Matt");
-        team.addMember("Manny");
-        team.addMember("Agam");
-        team.addMember("Felipe");
-        team.addMember("Jeffrey");
-        team.addMember("Gavin");
-        return team;
-    }
+
     @Test
     public void getTeam_returns_team_with_correct_members() {
         Team  t = Developer.getTeam();
-        assertTrue(t.getMembers().contains("Matt"),"Team should contain Matt");
-        assertTrue(t.getMembers().contains("Manny"),"Team should contain Manny");
-        assertTrue(t.getMembers().contains("Agam"),"Team should contain Agam");
-        assertTrue(t.getMembers().contains("Felipe"),"Team should contain Felipe");
-        assertTrue(t.getMembers().contains("Jeffrey"),"Team should contain Jeffrey");
-        assertTrue(t.getMembers().contains("Gavin"),"Team should contain Gavin");
+        assertTrue(t.getMembers().contains("GAVIN"),"Team should contain GAVIN");
+        assertTrue(t.getMembers().contains("AGAM"),"Team should contain AGAM");
+        assertTrue(t.getMembers().contains("MANNY ABRAHAM"),"Team should contain MANNY ABRAHAM");
+        assertTrue(t.getMembers().contains("MATT"),"Team should contain MATT");
+        assertTrue(t.getMembers().contains("FELIPE"),"Team should contain FELIPE");
+        assertTrue(t.getMembers().contains("JEFFREY SUCHUL"),"Team should contain JEFFREY SUCHUL");
     }
 
 }
